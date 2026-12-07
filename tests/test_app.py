@@ -29,3 +29,8 @@ def test_index(client):
         "version": "1.0.0",
         "status": "running",
     }
+
+
+def test_health_content_type(client):
+    """Проверяет формат ответа проверки доступности."""
+    assert client.get('/health').is_json
